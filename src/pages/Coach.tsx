@@ -19,7 +19,7 @@ export function CoachPage({ tab: initial }: { tab?: string }) {
 
   return (
     <div className="stack">
-      <PageHead title="Health coach" />
+      <PageHead title="Atlas Wellness" sub="Personal health coach" />
       <div className="seg full" role="tablist">
         {(
           [

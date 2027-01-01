@@ -21,7 +21,7 @@ export function SettingsPage() {
     setRestoreMsg(null);
     try {
       const data = JSON.parse(await file.text());
-      if (!confirm('Replace everything in HQ with this backup? Anything added since the backup was made will be lost.')) return;
+      if (!confirm('Replace everything in Atlas HQ with this backup? Anything added since the backup was made will be lost.')) return;
       const r = await post<{ counts: { habits: number; todos: number; orders: number; weighIns: number; workouts: number } }>('/import', data);
       const c = r.counts;
       setRestoreMsg({ ok: true, text: `Restored ${c.habits} habits, ${c.todos} to-dos, ${c.orders} orders, ${c.weighIns} weigh-ins and ${c.workouts} workouts.` });
@@ -165,8 +165,8 @@ export function SettingsPage() {
       <section className="card stack">
         <h2>Your data</h2>
         <p className="small text-2">
-          {auth?.hosted ? 'Your data is stored privately in your Netlify site.' : 'Everything is stored in one file on the computer running HQ.'} Download a backup any
-          time. Restoring a backup is also how you move HQ between Netlify and your own computer.
+          {auth?.hosted ? 'Your data is stored privately in your Netlify site.' : 'Everything is stored in one file on the computer running Atlas HQ.'} Download a backup any
+          time. Restoring a backup is also how you move Atlas HQ between Netlify and your own computer.
         </p>
         <div className="row wrap">
           <a className="btn" href="/api/export" download>

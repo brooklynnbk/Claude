@@ -3,6 +3,7 @@ import { currentStreak, isDone, isScheduled } from '../../shared/habits.ts';
 import { round1, weightStats } from '../../shared/health.ts';
 import type { HealthState } from '../../shared/types.ts';
 import { Icon } from '../components/Icon.tsx';
+import { AtlasBrief } from '../components/AtlasBrief.tsx';
 import { PageHead } from '../components/PageHead.tsx';
 import { post } from '../lib/api.ts';
 import { addDays, formatLong, greeting, todayISO, weekStart } from '../lib/dates.ts';
@@ -18,14 +19,18 @@ export function TodayPage() {
   const today = useToday(todayISO);
   const health = useApi<HealthState>('/health');
   const name = health.data?.profile.name;
+  const todos = useTodos();
+  const habits = useHabits();
+  const orders = useOrders();
 
   return (
     <div className="stack">
       <PageHead title={`${greeting()}${name ? `, ${name}` : ''}`} sub={formatLong(today)} />
+      <AtlasBrief today={today} todos={todos.error ? undefined : todos.data} habits={habits.error ? undefined : habits.data} orders={orders.error ? undefined : orders.data} unavailable={Boolean(todos.error || habits.error || orders.error)} />
       <Schedule today={today} />
-      <TodayTodos today={today} />
-      <TodayHabits today={today} />
-      <WeekOrders today={today} />
+      <TodayTodos today={today} todos={todos} />
+      <TodayHabits today={today} habits={habits} />
+      <WeekOrders today={today} orders={orders} />
       {health.data && <HealthCard health={health.data} setHealth={health.setData} today={today} />}
     </div>
   );
@@ -70,8 +75,7 @@ function Schedule({ today }: { today: string }) {
   );
 }
 
-function TodayTodos({ today }: { today: string }) {
-  const todos = useTodos();
+function TodayTodos({ today, todos }: { today: string; todos: ReturnType<typeof useTodos> }) {
   if (!todos.data) return todos.error ? <div className="banner bad">{todos.error}</div> : null;
   const list = dueNow(todos.data, today);
   const open = todos.data.filter((t) => !t.done).length;
@@ -100,8 +104,8 @@ function TodayTodos({ today }: { today: string }) {
   );
 }
 
-function TodayHabits({ today }: { today: string }) {
-  const { data, error, toggle } = useHabits();
+function TodayHabits({ today, habits }: { today: string; habits: ReturnType<typeof useHabits> }) {
+  const { data, error, toggle } = habits;
   if (!data) return error ? <div className="banner bad">{error}</div> : null;
   const due = data.habits.filter((h) => !h.archived && (isScheduled(h, today) || isDone(data, h.id, today)));
   const done = due.filter((h) => isDone(data, h.id, today)).length;
@@ -150,8 +154,8 @@ function TodayHabits({ today }: { today: string }) {
   );
 }
 
-function WeekOrders({ today }: { today: string }) {
-  const { data, setStatus } = useOrders();
+function WeekOrders({ today, orders }: { today: string; orders: ReturnType<typeof useOrders> }) {
+  const { data, setStatus } = orders;
   if (!data) return null;
   const ws = weekStart(today);
   const we = addDays(ws, 7);
