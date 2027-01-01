@@ -61,7 +61,7 @@ export function App() {
   return (
     <div className="shell">
       <nav className="nav" aria-label="Main">
-        <div className="brand">HQ</div>
+        <div className="brand">Atlas <span>HQ</span></div>
         {NAV.map((n) => (
           <a key={n.route} href={`#/${n.route}`} className={route === n.route ? 'active' : ''} aria-current={route === n.route ? 'page' : undefined}>
             <Icon name={n.icon} />
@@ -87,7 +87,7 @@ function SetupNeeded() {
     <div className="login">
       <div className="card stack">
         <h1>Almost there</h1>
-        <p className="text-2">HQ is online, so it needs a password before it will show your data.</p>
+        <p className="text-2">Atlas HQ is online, so it needs a password before it will show your data.</p>
         <ol className="steps">
           <li>In Netlify, open this site → Site configuration → Environment variables.</li>
           <li>
@@ -122,7 +122,7 @@ function Login({ onDone }: { onDone: () => void }) {
   return (
     <div className="login">
       <form className="card stack" onSubmit={submit}>
-        <h1>HQ</h1>
+        <h1>Atlas HQ</h1>
         <p className="text-2">Enter your app password.</p>
         <input type="password" autoFocus autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-label="Password" />
         {error && <div className="banner bad">{error}</div>}

@@ -8,8 +8,8 @@
   --text: #1c1a17;
   --text-2: #57524b;
   --muted: #8a847b;
-  --accent: #5b4fd6;
-  --accent-soft: #ecebfb;
+  --accent: #24504c;
+  --accent-soft: #e2eeeb;
   --accent-text: #ffffff;
   --good: #2b8a3e;
   --good-soft: #e3f4e6;
@@ -40,9 +40,9 @@
     --text: #f2f0ec;
     --text-2: #c4c0b8;
     --muted: #8f8a81;
-    --accent: #8f86f0;
-    --accent-soft: #2a2747;
-    --accent-text: #15131f;
+    --accent: #9fcfc5;
+    --accent-soft: #243d39;
+    --accent-text: #152521;
     --good: #51cf66;
     --good-soft: #1d3322;
     --warn: #ffa94d;
@@ -65,9 +65,9 @@
   --text: #f2f0ec;
   --text-2: #c4c0b8;
   --muted: #8f8a81;
-  --accent: #8f86f0;
-  --accent-soft: #2a2747;
-  --accent-text: #15131f;
+  --accent: #9fcfc5;
+  --accent-soft: #243d39;
+  --accent-text: #152521;
   --good: #51cf66;
   --good-soft: #1d3322;
   --warn: #ffa94d;
@@ -1182,3 +1182,23 @@ code {
   padding: 1px 5px;
   border-radius: 5px;
 }
+
+/* Atlas identity: a local, read-only daily focus summary. */
+.brand span { opacity: 0.7; }
+.atlas-brief {
+  background: #203b3c;
+  color: #f0f0e9;
+  border: 1px solid #385454;
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.atlas-brief-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.atlas-brief-head p, .atlas-focus-row small, .atlas-note { color: #c5d8d4; }
+.atlas-brief-head p { font-size: 0.85rem; }
+.atlas-symbol { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #668884; border-radius: 50%; flex: 0 0 auto; }
+.atlas-focus-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; color: inherit; border-top: 1px solid #44605f; text-decoration: none; }
+.atlas-focus-row > span:first-child { min-width: 0; }
+.atlas-focus-row strong { display: block; font-size: 0.9rem; }
+.atlas-focus-row small { display: block; overflow-wrap: anywhere; }
+.atlas-focus-row:focus-visible { outline: 2px solid #c5d8d4; outline-offset: 3px; }
+.atlas-count { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
